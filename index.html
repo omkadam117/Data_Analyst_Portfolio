@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Om Kadam | Data Analyst Portfolio</title>
+  <style>
+    :root {
+      --bg: #0a0a0c;
+      --surface: #141419;
+      --surface-hover: #1c1c24;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #ef4444;
+      --accent-dark: #b91c1c;
+      --accent-glow: rgba(239, 68, 68, 0.15);
+      --border: #27272a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    a:hover {
+      color: #f87171;
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(10, 10, 12, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--text);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5.5rem 6% 4.5rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-glow);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.3px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      line-height: 1.15;
+      margin-bottom: 1.1rem;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto 2.25rem;
+      font-size: 1.1rem;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.8rem 1.65rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.75rem 6%;
+    }
+
+    h2 {
+      font-size: 1.85rem;
+      margin-bottom: 2rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.35rem;
+      transition: border-color 0.2s;
+    }
+
+    .skill-card:hover {
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    .skill-card h3 {
+      color: var(--accent);
+      font-size: 1.05rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.83rem;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgba(239, 68, 68, 0.12);
+    }
+
+    .project-tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      line-height: 1.3;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 1rem;
+    }
+
+    .impact-box {
+      background: var(--accent-glow);
+      border-left: 3px solid var(--accent);
+      padding: 0.6rem 0.85rem;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      color: #fecaca;
+      margin-bottom: 1.25rem;
+    }
+
+    .project-meta {
+      margin-top: auto;
+    }
+
+    .project-links {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Experience */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .exp-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem 1.6rem;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .exp-title {
+      font-weight: 700;
+      font-size: 1.12rem;
+    }
+
+    .exp-company {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .exp-date {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .exp-item ul {
+      padding-left: 1.25rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .exp-item li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Certifications Grid */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .cert-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s;
+    }
+
+    .cert-card:hover {
+      border-color: var(--accent);
+    }
+
+    .cert-issuer {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .cert-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0.35rem 0 0.75rem;
+    }
+
+    .cert-details {
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 0.65rem;
+    }
+
+    /* Contact / Footer */
+    footer {
+      text-align: center;
+      padding: 3.5rem 6%;
+      border-top: 1px solid var(--border);
+      background: #070709;
+      color: var(--muted);
+    }
+
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin: 1.25rem 0;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1.25rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 2.15rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">OM<span>KADAM</span></div>
+    <div class="nav-links">
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="badge">Data Analyst &bull; Business Intelligence &bull; Forecasting</div>
+    <h1>Turning Complex Data into <span>Clear Business Insights</span></h1>
+    <p>
+      Hi, I'm <strong>Om Kadam</strong> — a Data Analyst with 2 years of experience at Aispry, Hyderabad, specializing in SQL, Python, Power BI, Tableau, and SAP Analytics Cloud. Proven track record in building automated ETL pipelines, clinical research architectures, and healthcare BI dashboards.
+    </p>
+    <div class="btn-group">
+      <a href="#projects" class="btn btn-primary">Explore My Projects</a>
+      <a href="https://github.com/omkadam117" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub Profile</a>
+      <a href="https://www.linkedin.com/in/om-kadam-308b802b7/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a>
+    </div>
+  </header>
+
+  <section id="skills">
+    <h2>Core Competencies</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Analytics & BI Tools</h3>
+        <div class="tags">
+          <span class="tag">Power BI Desktop & Service</span>
+          <span class="tag">Tableau Desktop</span>
+          <span class="tag">SAP Analytics Cloud</span>
+          <span class="tag">Advanced Excel</span>
+          <span class="tag">Power Query & DAX</span>
+          <span class="tag">Macros & VBA</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Programming & Databases</h3>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">SQL</span>
+          <span class="tag">MySQL & Workbench</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">Matplotlib</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Data Science & Modeling</h3>
+        <div class="tags">
+          <span class="tag">Exploratory Data Analysis</span>
+          <span class="tag">Data Modelling</span>
+          <span class="tag">ETL Pipelines</span>
+          <span class="tag">Time Series (Prophet, ARIMA)</span>
+          <span class="tag">KPI Reporting</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Tools & Workflow</h3>
+        <div class="tags">
+          <span class="tag">Git & GitHub</span>
+          <span class="tag">Jupyter Notebook</span>
+          <span class="tag">Google Colab</span>
+          <span class="tag">Agile Methodology</span>
+          <span class="tag">CRUD & OOP</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Featured Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div>
+          <div class="project-tag">Aispry Client Project &bull; Clinical Research</div>
+          <h3>Cognigen Analytics Dashboard: Clinical Research Insights & Reporting</h3>
+          <p>
+            Built real-time trial monitoring, forecasting, and automated regulatory reporting for a clinical research organization. Ingested EDC, CTMS, lab, safety, eCOA/ePRO, and IRT data into an AWS data lake, harmonized to CDISC SDTM/ADaM standards, and forecasted enrollment (Prophet) and completion timelines (ARIMA).
+          </p>
+          <div class="impact-box">
+            <strong>Impact:</strong> 60% faster regulatory & stakeholder reporting (DSUR, CSR, IND/NDA) and 85% of trial-level KPIs covered by interactive visuals.
+          </div>
+        </div>
+        <div class="project-meta">
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">Prophet & ARIMA</span>
+            <span class="tag">AWS</span>
+            <span class="tag">CDISC SDTM/ADaM</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/omkadam117" target="_blank" rel="noopener noreferrer">View GitHub &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <div class="project-tag">Aispry Client Project &bull; Healthcare</div>
+          <h3>Healthcare BI Dashboard: AI-Powered Unified Data Integration</h3>
+          <p>
+            Unified hospital data across EHR, HIS, LIS, billing, scheduling, pharmacy, and radiology systems into a single source of truth with standardized KPI definitions. Built role-based dashboards tracking patient flow, bed occupancy, OT utilization, clinical quality, and revenue cycle with admissions forecasting and anomaly detection.
+          </p>
+          <div class="impact-box">
+            <strong>Impact:</strong> Reduced hospital reporting cycles from days down to minutes.
+          </div>
+        </div>
+        <div class="project-meta">
+          <div class="tags">
+            <span class="tag">ETL & Data Warehouse</span>
+            <span class="tag">Power BI / Tableau</span>
+            <span class="tag">Forecasting</span>
+            <span class="tag">Anomaly Detection</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/omkadam117" target="_blank" rel="noopener noreferrer">View GitHub &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience & Education</h2>
+    <div class="timeline">
+      <div class="exp-item">
+        <div class="exp-header">
+          <div>
+            <span class="exp-title">Data Analyst</span> &mdash; <span class="exp-company">Aispry, Hyderabad</span>
+          </div>
+          <span class="exp-date">May 2024 &ndash; May 2026</span>
+        </div>
+        <ul>
+          <li>Built interactive dashboards in Power BI and Tableau to track KPIs and support executive business reporting.</li>
+          <li>Designed and optimized data models to improve dashboard query performance and data accuracy.</li>
+          <li>Performed end-to-end data analysis, EDA, and statistical forecasting in Python and SQL to deliver actionable business insights.</li>
+          <li>Delivered enterprise clinical research (Cognigen) and unified healthcare BI analytics architectures.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div>
+            <span class="exp-title">Data Analyst Intern</span> &mdash; <span class="exp-company">Aispry, Hyderabad</span>
+          </div>
+          <span class="exp-date">Oct 2023 &ndash; Apr 2024</span>
+        </div>
+        <ul>
+          <li>Cleaned, transformed, and structured raw datasets using Python and Advanced Excel, conducting thorough exploratory data analysis.</li>
+          <li>Assisted senior analysts in building visual reports and presenting data findings to stakeholders.</li>
+          <li>Applied SQL, data modeling, and BI reporting best practices, earning promotion to a full-time Data Analyst role.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div>
+            <span class="exp-title">Bachelor of Science (B.Sc.)</span> &mdash; <span class="exp-company">SCSPA COA Ashti, VNMKV Parbhani University</span>
+          </div>
+          <span class="exp-date">2019 &ndash; 2023</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <h2>Verified Certifications</h2>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div>
+          <div class="cert-issuer">360DigiTMG, India</div>
+          <div class="cert-title">Professional Program on Data Science and AI</div>
+        </div>
+        <div class="cert-details">
+          <span>ID: 360DTMGIN22401</span>
+          <span>Mar 19, 2024</span>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div>
+          <div class="cert-issuer">360DigiTMG, India</div>
+          <div class="cert-title">Data Visualization Using Tableau</div>
+        </div>
+        <div class="cert-details">
+          <span>ID: 360DTMGIN25946</span>
+          <span>May 17, 2024</span>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div>
+          <div class="cert-issuer">360DigiTMG, India</div>
+          <div class="cert-title">Data Visualisation using Power BI</div>
+        </div>
+        <div class="cert-details">
+          <span>ID: 360DTMGIN24894</span>
+          <span>Mar 18, 2024</span>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div>
+          <div class="cert-issuer">360DigiTMG, India</div>
+          <div class="cert-title">Basic Course on SQL</div>
+        </div>
+        <div class="cert-details">
+          <span>ID: 360DTMGIN24891</span>
+          <span>Feb 28, 2024</span>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div>
+          <div class="cert-issuer">360DigiTMG, India</div>
+          <div class="cert-title">Python Programming</div>
+        </div>
+        <div class="cert-details">
+          <span>ID: 360DTMGIN24690</span>
+          <span>Feb 7, 2024</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <h2>Let's Connect</h2>
+    <p>Open to Data Analyst, BI Developer, and Analytics roles.</p>
+    <div class="contact-info">
+      <span>&#128205; Nanded, Maharashtra</span>
+      <span>&#128222; <a href="tel:+919767277098">+91 9767277098</a></span>
+      <span>&#9993; <a href="mailto:omkadam231120@gmail.com">omkadam231120@gmail.com</a></span>
+    </div>
+    <div class="social-links">
+      <a href="mailto:omkadam231120@gmail.com">Send Email</a>
+      <a href="https://github.com/omkadam117" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/om-kadam-308b802b7/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+    <p style="font-size: 0.85rem; margin-top: 2rem;">&copy; 2026 Om Kadam. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
